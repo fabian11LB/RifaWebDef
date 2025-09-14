@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rifa con QR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #FEEFEF;
+      font-family: Segoe UI, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header img, footer img {
+      width: 720px; /* ajustado a tu imagen */
+      height: auto;
+      display: block;
+    }
+
+    .grilla {
+      display: grid;
+      grid-template-columns: repeat(10, 42px);
+      grid-auto-rows: 42px;
+      gap: 0;
+      margin: 20px auto;
+    }
+
+    .grilla button {
+      width: 42px;
+      height: 42px;
+      background: #FEEFEF;
+      border: 1px solid black;     /* borde negro */
+      outline: 3px solid pink;     /* contorno rosa */
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .grilla button:hover {
+      background: pink;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.visible {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 300px;
+    }
+
+    .modal-content img {
+      width: 100%;
+      margin: 1rem 0;
+    }
+
+    .modal-content button {
+      padding: .5rem 1rem;
+      border: none;
+      background: #d40055;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="Header.png" alt="Encabezado">
+  </header>
+
+  <main>
+    <div class="grilla" id="grilla"></div>
+  </main>
+
+  <footer>
+    <img src="foot.png" alt="Pie de página">
+  </footer>
+
+  <!-- Modal QR -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3 id="tituloQR">Número 00</h3>
+      <img id="imgQR" src="" alt="Código QR">
+      <br>
+      <button id="cerrarModal">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL = 100;
+    const grilla = document.getElementById('grilla');
+    const modal = document.getElementById('modal');
+    const tituloQR = document.getElementById('tituloQR');
+    const imgQR = document.getElementById('imgQR');
+
+    // Crear botones del 0 al 99
+    for (let i = 0; i < TOTAL; i++) {
+      const b = document.createElement('button');
+      b.textContent = i.toString().padStart(2, '0');
+      b.dataset.num = i;
+      b.addEventListener('click', abrirQR);
+      grilla.appendChild(b);
+    }
+
+    // Mostrar modal con QR
+    function abrirQR(e) {
+      const num = e.target.dataset.num;
+      tituloQR.textContent = `Número ${num.padStart(2,'0')}`;
+      imgQR.src = "qrnequi.png"; // siempre el mismo QR (puedes cambiarlo por dinámico si quieres)
+      modal.classList.add("visible");
+    }
+
+    // Cerrar modal
+    document.getElementById('cerrarModal')
+      .addEventListener('click', () => modal.classList.remove('visible'));
+  </script>
+
+</body>
+</html>
